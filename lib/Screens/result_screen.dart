@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 
 class ResultScreen extends StatelessWidget {
-  const ResultScreen({super.key});
+  final weight;
+  final height;
+  const ResultScreen({super.key, required this.weight, required this.height});
 
   @override
   Widget build(BuildContext context) {
+    double finalheight = height / 100;
+    double bmiValue = weight / (finalheight * finalheight);
+
     return Scaffold(
       bottomNavigationBar: Container(
         height: 100,
@@ -20,15 +25,19 @@ class ResultScreen extends StatelessWidget {
           ),
         ),
       ),
-      appBar: AppBar(title: Text("BMI Calculator")),
+      appBar: AppBar(
+        title: Text("BMI Calculator"),
+        iconTheme: IconThemeData(color: Colors.white),
+      ),
 
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 25),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               "Your Result :",
-              textAlign: TextAlign.left,
+              //textAlign: TextAlign.left,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 40,
@@ -37,7 +46,7 @@ class ResultScreen extends StatelessWidget {
             ),
             Container(
               height: 503,
-              width: 319,
+              width: double.infinity,
               decoration: BoxDecoration(
                 color: Color(0xff333244),
                 borderRadius: BorderRadius.circular(12),
@@ -46,15 +55,15 @@ class ResultScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "Normal",
+                    bmiResult(bmiValue).text,
                     style: TextStyle(
-                      color: Color(0xff21BF73),
+                      color: bmiResult(bmiValue).color,
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   Text(
-                    "19.2",
+                    bmiValue.toStringAsFixed(2),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 64,
@@ -62,7 +71,7 @@ class ResultScreen extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "You Have a Normal Body Weight,Good Job.",
+                    bmiResult(bmiValue).description,
                     style: TextStyle(color: Colors.white, fontSize: 16),
                     textAlign: TextAlign.center,
                   ),
@@ -74,4 +83,46 @@ class ResultScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+BmiResult bmiResult(double value) {
+  if (value <= 18.4) {
+    return BmiResult(
+      text: "Underweight",
+      description: "You are underweight. Try to maintain a balanced diet.",
+      color: Colors.yellow,
+    );
+  } else if (value > 18.4 && value <= 24.9) {
+    return BmiResult(
+      text: "Normal",
+      description: "Your weight is normal. Keep up the healthy lifestyle!",
+      color: Colors.green,
+    );
+  } else if (value >= 25 && value < 39.9) {
+    return BmiResult(
+      text: "Overweight",
+      description:
+          "You are overweight. Consider regular exercise and a healthy diet.",
+      color: Colors.deepOrange,
+    );
+  } else {
+    return BmiResult(
+      text: "Obese",
+      description:
+          "You are obese. It’s important to adopt a healthier routine.",
+      color: Colors.red,
+    );
+  }
+}
+
+class BmiResult {
+  String text;
+  String description;
+  Color color;
+
+  BmiResult({
+    required this.text,
+    required this.description,
+    required this.color,
+  });
 }

@@ -1,22 +1,44 @@
 import 'package:flutter/material.dart';
+import 'package:task6/Screens/result_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool isFemale = false;
+  int sliderValue = 150;
+  int weight = 60;
+  int age = 30;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: Container(
-        height: 100,
-        width: 360,
-        color: Color(0xffE83D67),
-        alignment: Alignment.center,
-        child: Text(
-          "Calculate",
-          style: TextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
+      bottomNavigationBar: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) =>
+                  ResultScreen(height: sliderValue, weight: weight),
+            ),
+          );
+        },
+        child: Container(
+          height: 100,
+          width: 360,
+          color: Color(0xffE83D67),
+          alignment: Alignment.center,
+          child: Text(
+            "Calculate",
+            style: TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
           ),
         ),
       ),
@@ -30,49 +52,67 @@ class HomeScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Expanded(
-                  child: Container(
-                    width: 255,
-                    height: 180,
-                    decoration: BoxDecoration(
-                      color: Color(0xff333244),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Column(
-                      children: [
-                        Icon(Icons.male, color: Colors.white, size: 150),
-                        Text(
-                          "Male",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w400,
-                            color: Colors.white,
-                            fontSize: 20,
+                  child: InkWell(
+                    onTap: () {
+                      if (isFemale) {
+                        setState(() {
+                          isFemale = false;
+                        });
+                      }
+                    },
+                    child: Container(
+                      width: 255,
+                      height: 180,
+                      decoration: BoxDecoration(
+                        color: isFemale ? Color(0xff333244) : Color(0xffE83D67),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(Icons.male, color: Colors.white, size: 150),
+                          Text(
+                            "Male",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w400,
+                              color: Colors.white,
+                              fontSize: 20,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(width: 9),
                 Expanded(
-                  child: Container(
-                    width: 255,
-                    height: 180,
-                    decoration: BoxDecoration(
-                      color: Color(0xff333244),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Column(
-                      children: [
-                        Icon(Icons.female, color: Colors.white, size: 150),
-                        Text(
-                          "Female",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w400,
-                            color: Colors.white,
-                            fontSize: 20,
+                  child: InkWell(
+                    onTap: () {
+                      if (!isFemale) {
+                        setState(() {
+                          isFemale = true;
+                        });
+                      }
+                    },
+                    child: Container(
+                      width: 255,
+                      height: 180,
+                      decoration: BoxDecoration(
+                        color: isFemale ? Color(0xffE83D67) : Color(0xff333244),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(Icons.female, color: Colors.white, size: 150),
+                          Text(
+                            "Female",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w400,
+                              color: Colors.white,
+                              fontSize: 20,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -102,7 +142,7 @@ class HomeScreen extends StatelessWidget {
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: "160",
+                          text: sliderValue.toString(),
                           style: TextStyle(
                             fontSize: 40,
                             color: Colors.white,
@@ -127,8 +167,14 @@ class HomeScreen extends StatelessWidget {
                     activeColor: Color(0xffE83D67),
                     min: 0,
                     max: 200,
-                    value: 150,
-                    onChanged: (value) {},
+                    value: sliderValue.toDouble(),
+                    onChanged: (value) {
+                      if (sliderValue != value.toInt()) {
+                        setState(() {
+                          sliderValue = value.toInt();
+                        });
+                      }
+                    },
                   ),
                 ],
               ),
@@ -158,7 +204,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          "60",
+                          weight.toString(),
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -171,7 +217,13 @@ class HomeScreen extends StatelessWidget {
                           children: [
                             // Minus Button
                             ElevatedButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                if (weight > 0) {
+                                  setState(() {
+                                    weight--;
+                                  });
+                                }
+                              },
                               style: ElevatedButton.styleFrom(
                                 shape: CircleBorder(),
                                 backgroundColor: Color(0xff8B8C9E),
@@ -181,7 +233,11 @@ class HomeScreen extends StatelessWidget {
                             SizedBox(width: 10),
                             // Plus Button
                             ElevatedButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                setState(() {
+                                  weight++;
+                                });
+                              },
                               style: ElevatedButton.styleFrom(
                                 shape: CircleBorder(),
                                 backgroundColor: Color(0xff8B8C9E),
@@ -215,7 +271,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          "21",
+                          age.toString(),
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -228,7 +284,13 @@ class HomeScreen extends StatelessWidget {
                           children: [
                             // Minus Button
                             ElevatedButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                if (age > 0) {
+                                  setState(() {
+                                    age--;
+                                  });
+                                }
+                              },
                               style: ElevatedButton.styleFrom(
                                 shape: CircleBorder(),
                                 backgroundColor: Color(0xff8B8C9E),
@@ -238,7 +300,11 @@ class HomeScreen extends StatelessWidget {
                             SizedBox(width: 10),
                             // Plus Button
                             ElevatedButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                setState(() {
+                                  age++;
+                                });
+                              },
                               style: ElevatedButton.styleFrom(
                                 shape: CircleBorder(),
                                 backgroundColor: Color(0xff8B8C9E),
